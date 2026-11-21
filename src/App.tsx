@@ -11,6 +11,7 @@ import {
 } from 'fancy-ui-react'
 import { WheatPenny } from './components/WheatPenny'
 import updateCost from './data/update-cost.json'
+import usage from './data/usage.json'
 import { VoiceProvider, useVoice } from './lib/speak'
 import { Isotope } from './pages/Isotope'
 import { Skill } from './pages/Skill'
@@ -30,6 +31,11 @@ const FAMILY = [
 ]
 
 const ROTATION_CMD = 'python3 scripts/lab/rotation.py --since 60'
+
+const COST_CENTRE = usage.rotation.isotopes.find((row) => row.class === 'cost centre')
+const PROFIT_CENTRE = usage.rotation.isotopes.filter((row) => row.class === 'profit centre').pop()
+const pennies = (row?: (typeof usage.rotation.isotopes)[number]) =>
+  row?.pennies != null ? `${row.pennies.toFixed(1)}p` : '—'
 
 /** The three hwords, in order. */
 const CHAIN = [
@@ -61,7 +67,8 @@ const TOOLS = [
   { code: 'ok', name: 'OpenKnowledge', desc: 'Owns the vault markdown. The bytes this page quotes live in files it keeps.' },
   { code: 'mirror', name: 'the mirror', desc: '127.0.0.1:8587. Mints rotation ids (r000006) and logs one per verified answer.' },
   { code: 'rotation.py', name: 'rotation.py', desc: 'Read the mirror log, joined spend to rotations, priced a penny in pennies.' },
-  { code: 'cost.py', name: 'cost.py', desc: 'Read opencode.db, read-only: 34,827 messages, $77.07, $0.0022 a message.' },
+  { code: 'cost.py', name: 'cost.py', desc: `Read opencode.db, read-only: ${usage.creation.messages.toLocaleString()} messages, $${usage.creation.totalSpendUsd.toFixed(2)} total.` },
+  { code: 'usage.py', name: 'usage.py', desc: `Joined spend and tool calls to isotope creation: ${usage.adoption.used}/${usage.adoption.exposed} exposed tools called, the verbs they repeat, and the three questions behind them. The numbers are on the pitch page.` },
   { code: 'penny.py', name: 'penny.py', desc: 'Broke one publish loop into its rotations: 22 checks, 63 fail() sites, ≥63 a loop.' },
   { code: 'qdrant', name: 'Qdrant', desc: 'Indexes le.gume content (repo: legume). An offline reader of the repo, not a runtime dependency.' },
   { code: 'adhd', name: 'ADHD', desc: 'A lab service (dev.kb.adhd.plist) that keeps the rest of the lab honest about itself.' },
@@ -266,14 +273,14 @@ function Site() {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <Card>
               <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('cost centre')}</p>
-              <p className="mt-2 font-mono text-3xl font-semibold text-cream">3.2p</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-cream">{pennies(COST_CENTRE)}</p>
               <p className="mt-2 text-sm text-muted">
                 {say('expensive per verified answer. Hwhat an intent costs hwhen it does not pay for its own reuse.')}
               </p>
             </Card>
             <Card>
               <p className="text-xs tracking-[0.16em] text-wheat uppercase">{say('profit centre')}</p>
-              <p className="mt-2 font-mono text-3xl font-semibold text-cream">0.4p</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-cream">{pennies(PROFIT_CENTRE)}</p>
               <p className="mt-2 text-sm text-muted">
                 {say('cheap per verified answer, and paid back by reuse. The multiple travels hwhere the dollar figure does not.')}
               </p>
@@ -470,9 +477,9 @@ function Site() {
             </div>
             <pre className="mt-4 overflow-x-auto font-mono text-[13px] leading-6 text-cream/90">
               <code>{`$ ${ROTATION_CMD}
-rotation economics  (9 rotations, $77.07 recorded, 60s buckets)
-  a penny has no price in this window: no spend landed on a rotation
-  ledger: 6 records, 1 GAP(S) — first r000002
+rotation economics  (${usage.rotation.rotations} rotations, $${usage.creation.totalSpendUsd.toFixed(2)} recorded, 60s buckets)
+  a penny is one rotation, priced here at $${usage.rotation.pennyPriceUsd?.toFixed(6) ?? '—'}
+  ledger: ${usage.rotation.ledger.records} records, ${usage.rotation.ledger.gaps.length} GAP(S) — first ${usage.rotation.ledger.gaps[0] ?? 'none'}
 
 $ python3 scripts/lab/penny.py --run-file scripts/lab/fixtures/penny/legume-loop.txt --seconds 3.9
   1 loop = 1 penny whole, or ≥63 by rotation

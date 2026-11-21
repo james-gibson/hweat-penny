@@ -1,0 +1,36 @@
+{
+  "measuredAt": "2026-11-21",
+  "source": "scripts/lab/rebuild-pitch.py \u2014 rebuild log, price ledger, measured session windows",
+  "unit": "le.sites/rebuild",
+  "sites": 12,
+  "success": "12/12",
+  "first": {
+    "at": "2026-11-21T20:37:49Z",
+    "seconds": 72.4,
+    "cost_usd": 0.017415,
+    "window": {
+      "start": "2026-11-21T20:36:48Z",
+      "end": "2026-11-21T20:39:09Z"
+    },
+    "note": "restart both binaries, write the rebuild script, run the first rebuild",
+    "pennies": 24.5
+  },
+  "repeat": {
+    "at": "2026-11-21T20:39:39Z",
+    "seconds": 81.8,
+    "cost_usd": 0.002852,
+    "window": {
+      "start": "2026-11-21T20:39:39Z",
+      "end": "2026-11-21T20:41:05Z"
+    },
+    "note": "the invoking assistant message plus the next result message",
+    "pennies": 4.0
+  },
+  "perSitePennies": 0.33,
+  "goalPennies": 1,
+  "pennyUsd": 0.000711,
+  "priceLine": "p000002",
+  "log": "~/Library/Logs/kb-rebuild-le-sites.jsonl",
+  "command": "python3 scripts/lab/rebuild-le-sites.py --session <ses>",
+  "note": "A penny is one rotation. The first run pays for the restart and the script; the repeat pays for the invoke and the read. A scheduler removes the model messages and leaves one rotation."
+}

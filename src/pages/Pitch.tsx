@@ -1,6 +1,31 @@
 import { BorderBeam, Reveal } from 'fancy-ui-react'
 import { WheatPenny } from '../components/WheatPenny'
+import rebuild from '../data/rebuild.json'
+import usage from '../data/usage.json'
 import { useVoice } from '../lib/speak'
+
+const FACTS = [
+  {
+    label: 'spec isotopes created',
+    value: String(usage.creation.spec),
+    note: `plus ${usage.creation.intent} intent isotopes`,
+  },
+  {
+    label: 'created on one day',
+    value: String(usage.creation.bulkCount),
+    note: usage.creation.bulkDay ?? 'no bulk day',
+  },
+  {
+    label: 'spend on creation buckets',
+    value: `${(usage.creation.pricedShare * 100).toFixed(1)}%`,
+    note: `$${usage.creation.pricedSpendUsd.toFixed(4)} of $${usage.creation.totalSpendUsd.toFixed(2)} / ${usage.creation.messages.toLocaleString()} messages`,
+  },
+  {
+    label: 'tools ever called',
+    value: `${usage.adoption.used}/${usage.adoption.exposed}`,
+    note: `${usage.adoption.unused} exposed tools never called`,
+  },
+]
 
 const REGISTER = [
   {
@@ -28,6 +53,13 @@ const REGISTER = [
     owner: 'DNS owner / next WAN-IP change',
   },
 ]
+
+const FIRST_MONTH = usage.precision.months[0]
+const LAST_MONTH = usage.precision.months[usage.precision.months.length - 1]
+
+const NAMED_SHARE = usage.motives.motives
+  .filter((motive) => motive.key !== 'other')
+  .reduce((sum, motive) => sum + motive.share, 0)
 
 const ALTERNATIVES = [
   { name: 'HTTP/2 off', price: 'one rotation to verify cve_safe; reverted on the fixed build', cost: 'the h2 need', state: 'taken' },
@@ -158,6 +190,239 @@ export function Pitch() {
         </Reveal>
       </section>
 
+      <section className="border-y border-line/70 bg-surface/30" id="receipts">
+        <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
+          <Reveal preset="fade-up">
+            <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the receipts')}</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-cream">
+              {say('A pitch with numbers, not adjectives')}
+            </h2>
+            <p className="mt-2 max-w-2xl text-muted">
+              {say(
+                'The ledger says what an isotope creation cost and what the tools actually did. It also says what it does not know.',
+              )}
+            </p>
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FACTS.map((fact) => (
+              <div key={fact.label} className="rounded-xl border border-line bg-surface p-5">
+                <p className="font-mono text-3xl font-semibold text-cream">{fact.value}</p>
+                <p className="mt-1 text-xs tracking-[0.12em] text-muted uppercase">{say(fact.label)}</p>
+                <p className="mt-2 text-xs text-muted/70">{say(fact.note)}</p>
+              </div>
+            ))}
+          </div>
+
+          <Reveal preset="fade-up">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-3">
+                <p className="text-xs tracking-[0.16em] text-copper uppercase">
+                  {say('the marker — two accounts, one rate')}
+                </p>
+                <code className="text-xs text-muted/70">{say('do not post across the line')}</code>
+              </div>
+              <div className="grid md:grid-cols-2">
+                <div className="p-6">
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">
+                    {say('task cost · unit of account')}
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-cream">
+                    1 penny = 1 rotation
+                  </p>
+                  <p className="mt-3 text-sm text-muted">
+                    {say(
+                      `The cost centre reads ${usage.rotation.isotopes[0]?.pennies.toFixed(1) ?? '…'}p; the profit centre ${usage.rotation.isotopes[1]?.pennies.toFixed(1) ?? '…'}p. That multiple is the argument, and it travels unchanged between planes.`,
+                    )}
+                  </p>
+                </div>
+                <div className="relative border-t border-dashed border-copper/60 p-6 md:border-t-0 md:border-l">
+                  <span className="absolute -top-3 left-6 bg-surface px-2 font-mono text-xs text-copper">
+                    ${usage.rotation.pennyPriceUsd?.toFixed(6) ?? '—'} / penny
+                  </span>
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">
+                    {say('token cost · unit of payment')}
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-cream">
+                    ${usage.creation.totalSpendUsd.toFixed(2)}
+                  </p>
+                  <p className="mt-3 text-sm text-muted">
+                    {say(
+                      `${usage.creation.messages.toLocaleString()} messages in opencode.db. A plane-local input bill — not a price of the work.`,
+                    )}
+                  </p>
+                </div>
+              </div>
+              <div className="border-t border-line px-6 py-4">
+                <code className="text-xs text-muted/70">
+                  {`rotation.py: a penny is one rotation, priced here at $${usage.rotation.pennyPriceUsd?.toFixed(6) ?? '—'}`}
+                </code>
+                <p className="mt-2 text-xs text-muted">
+                  {say(
+                    'Unpriced is not free. The rate is a translation, not an expense: quote the isotope in pennies, keep the dollar price of a penny in its own column. A reconciliation difference, not a cost of the task.',
+                  )}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal preset="fade-up">
+            <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+              <p className="text-xs tracking-[0.16em] text-copper uppercase">
+                {say('does the same task get cheaper?')}
+              </p>
+              <div className="mt-4 grid gap-6 md:grid-cols-2">
+                <div>
+                  <p className="text-sm text-cream">{say('Billed dollars per repeated call — no')}</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-cream">
+                    {usage.learning.signatures.medianLateOverEarly?.toFixed(2) ?? '—'}×
+                  </p>
+                  <p className="mt-2 text-sm text-muted">
+                    {say(
+                      `${usage.learning.signatures.dropping} cheaper, ${usage.learning.signatures.rising} dearer across ${usage.learning.signatures.eligible} repeated signatures. The token bill does not show a general drop.`,
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-cream">
+                    {say('Pennies per verified answer — one clear case')}
+                  </p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-cream">
+                    {usage.learning.rotations[0]?.ratio != null
+                      ? `${usage.learning.rotations[0].ratio.toFixed(2)}×`
+                      : '—'}
+                  </p>
+                  <p className="mt-2 text-sm text-muted">
+                    {say(
+                      `${usage.learning.rotations[0]?.isotope ?? 'one intent'} fell from $${usage.learning.rotations[0]?.earlyCostUsd.toFixed(6) ?? '—'} to $${usage.learning.rotations[0]?.lateCostUsd.toFixed(6) ?? '—'} as its rotations doubled. The next intent rose ${usage.learning.rotations[1]?.ratio?.toFixed(2) ?? '—'}×. Three intents is a finding, not a law.`,
+                    )}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">
+                    {say('precision, with the price frozen')}
+                  </p>
+                  <p className="mt-1 font-mono text-sm text-cream">
+                    {((FIRST_MONTH?.editErrorRate ?? 0) * 100).toFixed(2)}% →
+                    {((LAST_MONTH?.editErrorRate ?? 0) * 100).toFixed(2)}% failed edits
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
+                    {say(
+                      `median $${(LAST_MONTH?.medianEditCostUsd ?? 0).toFixed(6)} per edit, unchanged. Read and grep specificity did not rise — the gain is fewer failed edits.`,
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">
+                    {say('the repair tax')}
+                  </p>
+                  <p className="mt-1 font-mono text-sm text-cream">
+                    {(usage.precision.repairs.rate * 100).toFixed(1)}% of failed edits repaired
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
+                    {say(
+                      `${usage.precision.repairs.repaired} of ${usage.precision.repairs.errors} failed edits led to a same-file edit inside ten minutes. The retry is a real cost of the task.`,
+                    )}
+                  </p>
+                  <p className="mt-2 text-xs text-muted">
+                    {say(
+                      `Question calls failed ${usage.precision.questions.errors}/${usage.precision.questions.calls}: ${usage.precision.questions.types['tool.execution'] ?? 0} client-can't-show, ${usage.precision.questions.types['aborted'] ?? 0} dismissed, ${usage.precision.questions.types['tool.input-json'] ?? 0} malformed JSON — re-asked ${usage.precision.questions.malformedJson[0]?.retrySeconds ?? '—'}s later with quotes escaped. Quoted calls were not more fragile in the record.`,
+                    )}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 border-t border-line pt-4 text-xs text-muted">
+                {say(
+                  'The learning curve is a claim about the unit of account, not the token bill. A shared checklist pays in pennies; dollars stay plane-local.',
+                )}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal preset="fade-up">
+            <div className="mt-8">
+              <p className="text-xs tracking-[0.16em] text-copper uppercase">
+                {say('the three questions behind the calls')}
+              </p>
+              <div className="mt-4 grid gap-4 lg:grid-cols-3">
+                {usage.motives.motives.filter((motive) => motive.key !== 'other').map((motive) => (
+                  <div key={motive.key} className="rounded-2xl border border-line bg-surface p-6">
+                    <p className="text-sm text-cream">{say(`“${motive.prompt}”`)}</p>
+                    <p className="mt-3 font-mono text-2xl font-semibold text-cream">
+                      {motive.calls.toLocaleString()}
+                    </p>
+                    <p className="mt-1 text-xs text-muted">
+                      {say(`${(motive.share * 100).toFixed(1)} percent of all tool calls`)}
+                    </p>
+                    <code className="mt-3 block truncate text-xs text-muted/70"
+                          title={motive.example}>
+                      {motive.example}
+                    </code>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 max-w-3xl text-sm text-muted">
+                {say(
+                  `Together these name ${(NAMED_SHARE * 100).toFixed(1)} percent of ${usage.motives.calls.toLocaleString()} calls. A batch is six or more edits to one file inside five minutes; the longest ran ${usage.motives.batches.longest} deep. The rest are commands whose motive the ledger cannot honestly name.`,
+                )}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal preset="fade-up">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+              <p className="border-b border-line px-6 py-3 text-xs tracking-[0.16em] text-copper uppercase">
+                {say('what the tools do')}
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-left text-xs tracking-[0.12em] text-muted uppercase">
+                      <th className="px-6 py-3 font-medium">{say('verb')}</th>
+                      <th className="px-6 py-3 text-right font-medium">{say('calls')}</th>
+                      <th className="px-6 py-3 text-right font-medium">{say('share')}</th>
+                      <th className="px-6 py-3 font-medium">{say('what it looks like')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {usage.patterns.verbs.slice(0, 6).map((row) => (
+                      <tr key={row.verb} className="border-t border-line first:border-t-0">
+                        <td className="px-6 py-3 text-cream">{say(row.verb)}</td>
+                        <td className="px-6 py-3 text-right font-mono text-cream">
+                          {row.calls.toLocaleString()}
+                        </td>
+                        <td className="px-6 py-3 text-right font-mono text-muted">
+                          {(row.share * 100).toFixed(1)}%
+                        </td>
+                        <td className="px-6 py-3 font-mono text-xs text-muted/80">
+                          {row.example}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Reveal>
+
+          <p className="mt-6 max-w-3xl text-sm text-muted">
+            {say(
+              `The commonest pair is ${usage.patterns.sequences[0]?.pair ?? 'none'}: a tool chain is a habit, not a single call. ${usage.patterns.modifiers[0]?.calls.toLocaleString() ?? '0'} calls carried ${usage.patterns.modifiers[0]?.name ?? 'context'}. Of ${usage.adoption.exposed} exposed MCP tools, ${usage.adoption.unused} were never called — Synapse stopped at ${usage.adoption.synapseLast ?? 'an unknown date'}, and this ADHD is standalone (${usage.adoption.adhdUsed}/${usage.adoption.adhdTotal}).`,
+            )}
+          </p>
+          <p className="mt-3 max-w-3xl text-xs text-muted/70">
+            {say(
+              `The ADHD proxy is counted too: ${usage.proxy.wrappers} wrappers unwrapped into ${usage.proxy.proxiedCalls} calls (${usage.proxy.targets.map((row) => `${row.tool} ×${row.calls}`).join(', ') || 'none'}), plus ${usage.proxy.peerAliases.length} peer aliases. Minted tool names change; the ledger follows the JSON-RPC target underneath.`,
+            )}
+          </p>
+          <p className="mt-4 max-w-3xl text-xs text-muted/70">
+            {say(`Measured ${usage.measuredAt}. ${usage.source}. ${usage.note}`)}
+          </p>
+        </div>
+      </section>
+
       <section className="border-y border-line/70 bg-surface/30">
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
           <Reveal preset="fade-up">
@@ -183,6 +448,80 @@ export function Pitch() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-y border-line/70 bg-surface/30" id="rebuild">
+        <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
+          <Reveal preset="fade-up">
+            <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the rebuild')}</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-cream">
+              {say('Twelve sites, one operation, one price')}
+            </h2>
+            <p className="mt-2 max-w-2xl text-muted">
+              {say(
+                `The Pages rebuild is a set, not a chore. ${rebuild.success} sites rebuilt in ${rebuild.repeat.seconds}s. The first run cost ${rebuild.first.pennies}p because it paid for the restart and the script. The repeat cost ${rebuild.repeat.pennies}p because an agent still had to invoke it and read the result.`,
+              )}
+            </p>
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-3xl font-semibold text-cream">{rebuild.sites}</p>
+              <p className="mt-1 text-xs tracking-[0.12em] text-muted uppercase">{say('sites')}</p>
+              <p className="mt-2 text-xs text-muted/70">{say('one command, one ledger line')}</p>
+            </div>
+            <div className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-3xl font-semibold text-cream">{rebuild.first.pennies}p</p>
+              <p className="mt-1 text-xs tracking-[0.12em] text-muted uppercase">{say('first run')}</p>
+              <p className="mt-2 text-xs text-muted/70">{say('restart + script + rebuild')}</p>
+            </div>
+            <div className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-3xl font-semibold text-cream">{rebuild.repeat.pennies}p</p>
+              <p className="mt-1 text-xs tracking-[0.12em] text-muted uppercase">{say('repeat')}</p>
+              <p className="mt-2 text-xs text-muted/70">
+                {say(`${rebuild.perSitePennies}p per site; the invoke and the read are the remainder`)}
+              </p>
+            </div>
+            <div className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-3xl font-semibold text-cream">{rebuild.goalPennies}p</p>
+              <p className="mt-1 text-xs tracking-[0.12em] text-muted uppercase">{say('target')}</p>
+              <p className="mt-2 text-xs text-muted/70">{say('a scheduler removes the model messages')}</p>
+            </div>
+          </div>
+
+          <Reveal preset="fade-up">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+              <div className="border-b border-line px-6 py-4">
+                <code className="text-xs text-muted/70">{rebuild.command}</code>
+              </div>
+              <div className="grid gap-4 p-6 md:grid-cols-2">
+                <div>
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">{say('what the repeat buys')}</p>
+                  <p className="mt-2 text-sm text-muted">
+                    {say(
+                      `All ${rebuild.sites} deploy workflows triggered on main, waited for, and recorded. The rebuild is one rotation; the remaining ${rebuild.repeat.pennies}p is the agent around it.`,
+                    )}
+                  </p>
+                </div>
+                <div className="md:border-l md:border-line md:pl-6">
+                  <p className="text-xs tracking-[0.12em] text-muted uppercase">{say('the one-penny path')}</p>
+                  <p className="mt-2 text-sm text-muted">
+                    {say(
+                      `Run the same script from launchd, cron, or a direct shell: zero model messages, ${rebuild.goalPennies} rotation, ${rebuild.goalPennies}p. The rebuild does not change; the agent leaves the loop.`,
+                    )}
+                  </p>
+                </div>
+              </div>
+              <div className="border-t border-line px-6 py-4">
+                <p className="text-xs text-muted/70">
+                  {say(
+                    `Price line ${rebuild.priceLine ?? 'unrecorded'}; a penny is $${rebuild.pennyUsd.toFixed(6)}. Measured ${rebuild.measuredAt}; source: ${rebuild.source}.`,
+                  )}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

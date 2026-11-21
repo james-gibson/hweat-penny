@@ -21,6 +21,7 @@ where they live:
 | `mirror.py` | the mirror that records rotations (`scripts/lab/proxy/mirror.py`, `127.0.0.1:8587`) | `curl -s http://127.0.0.1:8587/status` |
 | `rotation.py` | the append-only ledger reader (`scripts/lab/rotation.py`) | `python3 scripts/lab/rotation.py --json` |
 | `cost.py` | the spend reader over opencode.db (`scripts/lab/cost.py`) | `python3 scripts/lab/cost.py --since 7` |
+| `usage.py` | the usage ledger (`scripts/lab/usage.py`) | `python3 scripts/lab/usage.py --pitch > src/data/usage.json` |
 | `prices.py` | the price ledger (`scripts/lab/prices.py`) | `python3 scripts/lab/prices.py list` |
 | `penny.py` | the witness loop, broken into rotations (`scripts/lab/penny.py`) | `python3 scripts/lab/penny.py --run-file …` |
 | `Qdrant` | the content index (`scripts/qdrant/index_kb.py`, `repo: legume`) | note it is an offline reader, not a runtime dependency |
@@ -41,7 +42,34 @@ where they live:
    distinct names, the contrast pairs in `src/lib/palette.json`, and the rule
    counts in `scripts/doomlint.mjs` / `scripts/a11y.mjs`. A rotation is one
    verified answer; the bill is rotations, not seconds. Update `measuredAt`.
-4. Rebuild and verify, then ship — the push is the deploy:
+4. Re-bake the pitch data from the usage ledger (it reads opencode.db, brine's
+   store and the mirror log; home paths are redacted):
+   ```sh
+   python3 scripts/lab/usage.py --pitch > src/data/usage.json
+   ```
+   The rebuild pitch is baked from its own measured windows, the rebuild log and
+   the price ledger:
+   ```sh
+   python3 scripts/lab/rebuild-pitch.py > src/data/rebuild.json
+   ```
+   That payload is one operation (all twelve `le.*` Pages sites), the first run's
+   24.5p, the repeated agent run's 4.0p, and the one-penny scheduler path. The
+   price line is `le.sites/rebuild`; do not replace the measured figures with a
+   rounded target.
+   The usage payload also carries `rotation.py`'s 60-day economics: rotations, the
+   price of a penny in dollars, and each isotope in pennies. That is the marker
+   between task cost (unit of account) and token cost (unit of payment) — keep
+   the rate in its own column; do not post across it. It also carries the two
+   learning-curve proxies (dollars per repeated tool signature versus pennies
+   per verified answer); they disagree, and the page says so. It also carries
+   the precision series — failed-edit rate at a frozen median price, the
+   error→repair chains, and the `question` failure breakdown. It also carries
+   the ADHD proxy unwrapping, so dynamically minted tool names count as their
+   JSON-RPC targets. The `/pitch` page renders creation counts, tool
+   adoption, the verbs, the three motives, the learning proxies, the precision
+   series, the proxy note and the marker straight from this file — page and
+   JSON must agree.
+5. Rebuild and verify, then ship — the push is the deploy:
    ```sh
    npm ci
    npm run build
