@@ -11,6 +11,7 @@ import {
 } from 'fancy-ui-react'
 import { WheatPenny } from './components/WheatPenny'
 import updateCost from './data/update-cost.json'
+import installCost from './data/install-cost.json'
 import usage from './data/usage.json'
 import { VoiceProvider, useVoice } from './lib/speak'
 import { Isotope } from './pages/Isotope'
@@ -440,6 +441,66 @@ function Site() {
             `Measured ${updateCost.measuredAt}. ${updateCost.method} The record each seed publishes is at its own /rotations.json.`,
           )}
         </p>
+
+        <div className="mt-14 border-t border-line pt-8" id="install">
+          <Reveal preset="fade-up">
+            <h3 className="text-2xl font-semibold tracking-tight text-cream">
+              {say('What one install costs, by composition')}
+            </h3>
+            <p className="mt-2 max-w-2xl text-muted">
+              {say(
+                'The cycle table above is the machine\u2019s bill: the checks a seed runs. This table is the agent\u2019s bill around an install: which skills to load, in what order, and wire. They are different units; do not add them.',
+              )}
+            </p>
+          </Reveal>
+
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-muted/70">
+                  <th className="pb-2 font-medium">{say('composition')}</th>
+                  <th className="pb-2 text-right font-medium">{say('members')}</th>
+                  <th className="pb-2 text-right font-medium">{say('links')}</th>
+                  <th className="pb-2 text-right font-medium">{say('msgs a→s')}</th>
+                  <th className="pb-2 text-right font-medium">{say('out a→s')}</th>
+                  <th className="pb-2 text-right font-medium">{say('cost a→s')}</th>
+                  <th className="pb-2 text-right font-medium">{say('wall a→s')}</th>
+                  <th className="pb-2 text-right font-medium">{say('loop a→s')}</th>
+                  <th className="pb-2 text-right font-medium">{say('loop saved')}</th>
+                </tr>
+              </thead>
+              <tbody className="font-mono text-cream">
+                {installCost.profiles.map((row) => {
+                  const saved = Math.round((1 - row.loop.stack_s / row.loop.adhoc_s) * 100)
+                  return (
+                    <tr key={row.profile} className="border-t border-line">
+                      <td className="py-2">{row.profile}</td>
+                      <td className="py-2 text-right">{row.members}</td>
+                      <td className="py-2 text-right">{row.links}</td>
+                      <td className="py-2 text-right">{row.adhoc.messages} → {row.stack.messages}</td>
+                      <td className="py-2 text-right">{row.adhoc.tokens_out} → {row.stack.tokens_out}</td>
+                      <td className="py-2 text-right">${row.adhoc.cost_usd.toFixed(4)} → ${row.stack.cost_usd.toFixed(4)}</td>
+                      <td className="py-2 text-right">{row.adhoc.seconds.toFixed(1)}s → {row.stack.seconds.toFixed(1)}s</td>
+                      <td className="py-2 text-right">{Math.round(row.loop.adhoc_s * 1000)}ms → {Math.round(row.loop.stack_s * 1000)}ms</td>
+                      <td className="py-2 text-right">−{saved}%</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-4 max-w-3xl text-sm text-muted">
+            {say(
+              'The ad-hoc surface has no router, so that side is a lower bound: a real ad-hoc install also has to write or remember the entry point. The probe skills are 9-line stubs, so reading one router is not cheaper in input tokens than reading three or six stubs. With real skills the router advantage grows. The stable signal is fewer messages, less output, and a shorter loop.',
+            )}
+          </p>
+          <p className="mt-3 text-sm text-muted/80">
+            {say(
+              `Measured ${installCost.measuredAt}. Spend from opencode.db via scripts/lab/cost.py; wall clock from the session bounds; loop = 20 shell runs. The stack does more work (it links the router too) and still saves the loop time.`,
+            )}
+          </p>
+        </div>
       </section>
 
       {/* ------------------------------------------------------------- tools */}

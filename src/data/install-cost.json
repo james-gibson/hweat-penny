@@ -1,0 +1,86 @@
+{
+  "measuredAt": "2026-11-22",
+  "unit": "a rotation is one verified answer to one isotope; the agent rows below are the install's orchestration, not the cycle's verification",
+  "method": "Same three-member and six-member probe stacks, same goal and destination. Ad-hoc path: read GOAL and each member SKILL.md, run skillz verify, link the members. Stack path: read the router, run skillz stack install. Agent rows are medians over 3 subagent sessions at each size; one early stack run explored extra files and the median excludes it. Spend from opencode.db via scripts/lab/cost.py; wall clock from the session's first and last message. The loop rows are 20 shell runs of the same install on this machine, measured with time.perf_counter.",
+  "provenance": {
+    "adhoc_3": [
+      "ses_dfa6934dfffeCH4iAF4BB7Yk0N",
+      "ses_dfa68c003ffe9ARt5IWuuyG5Vc",
+      "ses_dfa68845fffe2VhQ1EFADlp8w9"
+    ],
+    "stack_3": [
+      "ses_dfa6934deffe3iU1cckZT8c831",
+      "ses_dfa68c003ffdrQEdCzR7qrr7lN",
+      "ses_dfa68845fffdFFMA1DGyvItoZL"
+    ],
+    "adhoc_6": [
+      "ses_dfa67ed6dffeYGdudpyvo4Fitz",
+      "ses_dfa67aad5ffe0cnuTwVIKWQb0I",
+      "ses_dfa655222ffeOuqLa8XZ2msHfu"
+    ],
+    "stack_6": [
+      "ses_dfa67ed6cffeUgJXBNweFvGODj",
+      "ses_dfa67aad4ffeSIJxezbZXXWFVH",
+      "ses_dfa655222ffd3A4SzRm74SXSmd"
+    ]
+  },
+  "profiles": [
+    {
+      "profile": "3-member stack",
+      "members": 3,
+      "links": 4,
+      "runs": 3,
+      "adhoc": {
+        "messages": 5,
+        "tokens_in": 2074,
+        "tokens_out": 803,
+        "cost_usd": 0.001,
+        "seconds": 6.9
+      },
+      "stack": {
+        "messages": 4,
+        "tokens_in": 2250,
+        "tokens_out": 502,
+        "cost_usd": 0.0008,
+        "seconds": 4.9
+      },
+      "loop": {
+        "adhoc_s": 0.3049,
+        "stack_s": 0.1149,
+        "runs": 20
+      }
+    },
+    {
+      "profile": "6-member stack",
+      "members": 6,
+      "links": 7,
+      "runs": 3,
+      "adhoc": {
+        "messages": 5,
+        "tokens_in": 3038,
+        "tokens_out": 1007,
+        "cost_usd": 0.0013,
+        "seconds": 8.3
+      },
+      "stack": {
+        "messages": 4,
+        "tokens_in": 2781,
+        "tokens_out": 510,
+        "cost_usd": 0.0009,
+        "seconds": 4.3
+      },
+      "loop": {
+        "adhoc_s": 0.3323,
+        "stack_s": 0.1175,
+        "runs": 20
+      }
+    }
+  ],
+  "notes": [
+    "The cycle table is the machine's bill: guard sites, pairs, doom, a11y and shells. This table is the agent's bill around an install: messages, tokens and wall clock. They are different units; do not add them.",
+    "The probe skills are 9-line stubs, so reading one router is not cheaper in input tokens than reading three or six stubs. With real skills the router's input advantage grows; the stable signal is fewer messages, less output and a shorter loop.",
+    "The ad-hoc surface has no router, so its side is a lower bound: a real ad-hoc install also has to write or remember the entry point. The stack links the router and its pins.",
+    "The stack surface links the router as well as the members (4 links for 3 members, 7 for 6), so it does more work per install and still finishes the loop in about a third of the time.",
+    "A local install does not mint a mirror rotation: skillz is a CLI, not the mirror. The saving is agent-side orchestration, not a ledger delta."
+  ]
+}

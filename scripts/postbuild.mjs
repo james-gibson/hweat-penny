@@ -27,4 +27,12 @@ if (!existsSync(updateCost)) {
 }
 copyFileSync(updateCost, join('dist', 'update-cost.json'))
 
-console.log('postbuild: wrote dist/.nojekyll, dist/skill.md and dist/update-cost.json')
+// The install loop is its own measured table; publish it beside the cycle bill.
+const installCost = join('src', 'data', 'install-cost.json')
+if (!existsSync(installCost)) {
+  console.error('postbuild: src/data/install-cost.json is missing')
+  process.exit(1)
+}
+copyFileSync(installCost, join('dist', 'install-cost.json'))
+
+console.log('postbuild: wrote dist/.nojekyll, dist/skill.md, dist/update-cost.json and dist/install-cost.json')

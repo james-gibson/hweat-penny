@@ -30,6 +30,7 @@ where they live:
 | `le.gume` | the seed template this site copied (`~/projects/personal/le.gume`) | copy the stack, change the question |
 | `rotation-state.mjs` | each seed's own rotation ledger (`upstream/rotations.jsonl`) | read `{seed}/rotations.json` — the state it publishes |
 | `update-cost.json` | the measured per-seed update bill (`src/data/update-cost.json`) | re-measure it; the page and the JSON must agree |
+| `install-cost.json` | the measured install-loop before/after (`src/data/install-cost.json`) | re-run the probe; the page and the JSON must agree |
 
 ## Recalculate
 
@@ -42,7 +43,14 @@ where they live:
    distinct names, the contrast pairs in `src/lib/palette.json`, and the rule
    counts in `scripts/doomlint.mjs` / `scripts/a11y.mjs`. A rotation is one
    verified answer; the bill is rotations, not seconds. Update `measuredAt`.
-4. Re-bake the pitch data from the usage ledger (it reads opencode.db, brine's
+4. Re-measure the install loop in `src/data/install-cost.json`: create a
+   3-member and a 6-member probe stack in a temp copy of skillz, run one
+   subagent through the ad-hoc path (read each member, verify, link) and one
+   through `skillz stack install`, measure `cost.py --session` and the session's
+   first/last message, and benchmark 20 shell runs of each. Use medians over
+   3 runs at each size. Do not add these agent rotations to the cycle floor;
+   the cycle table is the machine's bill, this is the agent's.
+5. Re-bake the pitch data from the usage ledger (it reads opencode.db, brine's
    store and the mirror log; home paths are redacted):
    ```sh
    python3 scripts/lab/usage.py --pitch > src/data/usage.json
@@ -69,7 +77,7 @@ where they live:
    adoption, the verbs, the three motives, the learning proxies, the precision
    series, the proxy note and the marker straight from this file — page and
    JSON must agree.
-5. Rebuild and verify, then ship — the push is the deploy:
+6. Rebuild and verify, then ship — the push is the deploy:
    ```sh
    npm ci
    npm run build
