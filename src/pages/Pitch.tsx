@@ -181,10 +181,47 @@ export function Pitch() {
 
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
         <Reveal preset="fade-up">
+          <h2 className="text-2xl font-semibold tracking-tight text-cream">{say('The work is done either way')}</h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            {say(
+              'This is not a proposal to do new work. A team that publishes studies rebuilds on a cadence; the next agent meets the same upgrade whether or not anyone accepts an argument. The question is what the repeat costs: time, tokens, money, risk.',
+            )}
+          </p>
+          <p className="mt-4 max-w-2xl text-muted">
+            {say(
+              'The first pass buys the derivation. Every later pass buys the replay. That is the offer: the same work, priced at the repeat.',
+            )}
+          </p>
+          <p className="mt-4 max-w-2xl text-muted">
+            {say(
+              'The proof of breadth is the seed family: the 42i lab needed documentation, and the same rules now carry a research dashboard, a railhead context and a security pitch. Different subjects, different depths, one guard. The concept contorts; the rules do not.',
+            )}
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
+        <Reveal preset="fade-up">
           <h2 className="text-2xl font-semibold tracking-tight text-cream">{say('The witness')}</h2>
           <p className="mt-2 max-w-2xl text-muted">
             {say(
-              'The posture loop is a witness: local, deterministic, no model spend. cert_collect plus cert_posture is one loop; each step is an isotope, each vhost a rotation. A passing loop is sterile, so the floor is stated, not the count.',
+              'The posture loop is a witness: local, deterministic, no model spend. cert_collect plus cert_posture is one loop; each step is an isotope, each vhost a rotation. A passing loop is sterile only because its unit was never named; pickled, a pass is one witnessed rotation of a declared penny.',
+            )}
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
+        <Reveal preset="fade-up">
+          <h2 className="text-2xl font-semibold tracking-tight text-cream">{say('Audit assurance')}</h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            {say(
+              'A pickle is not a shortcut around the audit. It is the audit. A rebuild without a record may have happened, and nobody can show it. The pickled scenario gives the rebuild a declared id, a witnessed rotation, a seal over the pickle and its source, and a contiguous sequence in which a gap is a finding.',
+            )}
+          </p>
+          <p className="mt-4 max-w-2xl text-muted">
+            {say(
+              'So the saving does not trade assurance for speed. The same artefact that lets the second run replay is the one that lets a reviewer prove the first. That is what doing the work either way costs when it is unaudited: the work is real, and unprovable.',
             )}
           </p>
         </Reveal>
@@ -228,7 +265,7 @@ export function Pitch() {
                     {say('task cost · unit of account')}
                   </p>
                   <p className="mt-2 font-mono text-2xl font-semibold text-cream">
-                    1 penny = 1 rotation
+                    1 declared penny = 1 rotation
                   </p>
                   <p className="mt-3 text-sm text-muted">
                     {say(
@@ -259,7 +296,7 @@ export function Pitch() {
                 </code>
                 <p className="mt-2 text-xs text-muted">
                   {say(
-                    'Unpriced is not free. The rate is a translation, not an expense: quote the isotope in pennies, keep the dollar price of a penny in its own column. A reconciliation difference, not a cost of the task.',
+                    'Unpriced is not free, and declared is not witnessed. The rate is a translation, not an expense: quote the isotope in pennies, keep the dollar price of a penny in its own column. A reconciliation difference, not a cost of the task.',
                   )}
                 </p>
               </div>
@@ -543,7 +580,7 @@ export function Pitch() {
           <li>{say('the cert pipeline is a set of partial isotopes; expired certs are the symptom, not the step')}</li>
         </ul>
         <p className="mt-6 max-w-2xl text-cream">
-          {say('Sharing is the yield. A passing witness is sterile; the failures have a positive space. The next agent starts from this list instead of spending the same rotations.')}
+          {say('Sharing is the yield. A passing witness is sterile until it is pickled; the failures have a positive space. The pickled scenario is the reusable asset. The next agent starts from this list instead of spending the same rotations.')}
         </p>
       </section>
 
