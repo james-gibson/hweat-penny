@@ -11,22 +11,17 @@ const ROTATION_CMD = 'python3 scripts/lab/rotation.py --json'
  * live, in-memory, and priced — and for telling the next agent how to reproduce
  * the vibe.
  *
- * Numbers below were re-derived on 2026-11-28 in the clean container: the ledger,
- * the build session in opencode.db, and the site's own fitted rates. The mirror was
- * refusing to start (duplicate r000003), so LIVE shows the ledger's counts.
+ * Numbers below were re-derived on 2026-11-28 in the clean container: the archived
+ * ledger, the build session in opencode.db, and the site's own fitted rates. The
+ * duplicate r000003 was archived and the mirror restarted on a fresh log.
  */
 const LIVE = {
-  state: 'LEDGER',
+  state: 'HEALTHY',
   rung: 0,
   distance: 0,
-  rotations: 117,
-  isotopes: [
-    { name: 'index.status', rotations: 85 },
-    { name: 'search.regex', rotations: 22 },
-    { name: 'repos.list', rotations: 9 },
-    { name: 'search.semantic', rotations: 1 },
-  ],
-  surface: 'ledger only — the mirror refuses r000003',
+  rotations: 2,
+  isotopes: [] as { name: string; rotations: number }[],
+  surface: '9 tools, v1',
 }
 
 const LEDGER = {
@@ -226,7 +221,7 @@ export function Isotope() {
                 <code>{LIVE_STATUS}</code>
               </pre>
               <p className="mt-3 text-sm text-muted/80">
-                {say('the ledger (append-only) says 114 records, r000001..r000114, one gap: r000002. The mirror is refusing to start: r000003 is duplicated.')}
+                {say('the archived ledger says 114 records, r000001..r000114, one gap: r000002. The mirror restarted on a fresh log after the duplicate r000003 was archived.')}
               </p>
               <p className="mt-2 text-sm font-mono text-copper">{say('current rotation id')}: {LEDGER.rotationId}</p>
             </Card>

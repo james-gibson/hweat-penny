@@ -50,7 +50,7 @@ const CHAIN = [
   },
   {
     name: 'rotation',
-    desc: 'One verified answer to one isotope. The mirror records it and mints a rotation id: r000006.',
+    desc: 'One verified answer to one isotope. The mirror records it and mints a rotation id: r000114.',
     href: '#spend',
     cta: 'the hwheel turns',
     icon: 'r',
@@ -67,7 +67,7 @@ const CHAIN = [
 const TOOLS = [
   { code: 'syn', name: 'Synapse MCP', desc: 'Indexed the vault (repo_id: kb). Searched through the mirror — repos.list, search.regex.' },
   { code: 'ok', name: 'OpenKnowledge', desc: 'Owns the vault markdown. The bytes this page quotes live in files it keeps.' },
-  { code: 'mirror', name: 'the mirror', desc: '127.0.0.1:8587. Mints rotation ids (r000006) and logs one per verified answer.' },
+  { code: 'mirror', name: 'the mirror', desc: '127.0.0.1:8587. Mints rotation ids (r000114) and logs one per verified answer.' },
   { code: 'rotation.py', name: 'rotation.py', desc: 'Read the mirror log, joined spend to rotations, priced a penny in pennies.' },
   { code: 'cost.py', name: 'cost.py', desc: `Read opencode.db, read-only: ${usage.creation.messages.toLocaleString()} messages, $${usage.creation.totalSpendUsd.toFixed(2)} total.` },
   { code: 'usage.py', name: 'usage.py', desc: `Joined spend and tool calls to isotope creation: ${usage.adoption.used}/${usage.adoption.exposed} exposed tools called, the verbs they repeat, and the three questions behind them. The numbers are on the pitch page.` },
@@ -320,7 +320,7 @@ function Site() {
             <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the mirror ledger')}</p>
             <p className="mt-3 text-muted">
               {say(
-                'r000001 … r000006 — six recorded rotations, hwith one gap: r000002 hwas minted but never landed. r000003 appears twice, a stutter. The mirror only advances an id after its line lands, so a gap is a finding, not a shrug.',
+                'r000001 … r000114 — 114 records, hwith one gap: r000002 hwas minted but never landed. r000003 appears twice, a stutter; that duplicate is hwhy the log hwas archived and the mirror restarted. The mirror only advances an id after its line lands, so a gap is a finding, not a shrug.',
               )}
             </p>
             <table className="mt-5 w-full text-sm">
@@ -689,7 +689,7 @@ function MarqueeSection({ say }: { say: (t: string) => ReactNode }) {
     'kool hwhip',
     'one penny = one rotation',
     '≥63 a loop',
-    'r000006',
+    'r000114',
     'unpriced ≠ free',
   ]
   return (
