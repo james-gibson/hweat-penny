@@ -10,6 +10,22 @@ at build time. They go stale the moment the mirror mints a new rotation. This
 skill re-derives them and applies whatever changed since the last build — the
 "pending updates".
 
+## Where the readers live
+
+The readers are **not** in this repo's `scripts/` — they are the lab's, and they
+live in the kb vault at `~/projects/kb/scripts/lab/` (the vault is not a git
+repository at its root). For reproduction, the five the recalc needs are
+vendored here at `vendor/lab/` with their hashes in `vendor/lab/README.md`.
+
+- **vendored** — `vendor/lab/`, so a clone works without the vault;
+- **live** — `~/projects/kb/scripts/lab/`, the source of truth. Mount it and set
+  `LAB_DIR=/lab/kb/scripts/lab` to use it instead.
+
+The evidence is still mounted: `~/Library/Logs/kb-mirror.jsonl` (the ledger),
+`~/.local/share/opencode/opencode.db` (spend), and
+`~/projects/kb/projects/scripts/brine/` (spec creations). The container
+cheatsheet is `#/docker`.
+
 ## You will not be told these exist — search for them
 
 A fresh agent has no memory of this lab. These are the things to search for, and
@@ -19,11 +35,11 @@ where they live:
 | --- | --- | --- |
 | `lezz.go` | the keeper that owns rotation ids (`~/projects/personal/lezz.go`, `james-gibson/lezz.go`) | read how a gap becomes a finding (lezz.go#72) |
 | `mirror.py` | the mirror that records rotations (`scripts/lab/proxy/mirror.py`, `127.0.0.1:8587`) | `curl -s http://127.0.0.1:8587/status` |
-| `rotation.py` | the append-only ledger reader (`scripts/lab/rotation.py`) | `python3 scripts/lab/rotation.py --json` |
-| `cost.py` | the spend reader over opencode.db (`scripts/lab/cost.py`) | `python3 scripts/lab/cost.py --since 7` |
-| `usage.py` | the usage ledger (`scripts/lab/usage.py`) | `python3 scripts/lab/usage.py --pitch > src/data/usage.json` |
-| `prices.py` | the price ledger (`scripts/lab/prices.py`) | `python3 scripts/lab/prices.py list` |
-| `penny.py` | the witness loop, broken into rotations (`scripts/lab/penny.py`) | `python3 scripts/lab/penny.py --run-file …` |
+| `rotation.py` | the append-only ledger reader (`scripts/lab/rotation.py`) | `python3 vendor/lab/rotation.py --json` |
+| `cost.py` | the spend reader over opencode.db (`scripts/lab/cost.py`) | `python3 vendor/lab/cost.py --since 7` |
+| `usage.py` | the usage ledger (`scripts/lab/usage.py`) | `python3 vendor/lab/usage.py --pitch … > src/data/usage.json` |
+| `prices.py` | the price ledger (`scripts/lab/prices.py`) | `python3 vendor/lab/prices.py list` |
+| `penny.py` | the witness loop, broken into rotations (`scripts/lab/penny.py`) | `python3 scripts/lab/penny.py --run-file …` (vault only; not needed for the recalc) |
 | `Qdrant` | the content index (`scripts/qdrant/index_kb.py`, `repo: legume`) | note it is an offline reader, not a runtime dependency |
 | `ADHD` | the lab's own service (`scripts/adhd/adhd.yaml`, `dev.kb.adhd`) | note the plist |
 | `OUTSTANDING.md` | the pending updates | re-derive anything it changes |
@@ -53,12 +69,19 @@ where they live:
 5. Re-bake the pitch data from the usage ledger (it reads opencode.db, brine's
    store and the mirror log; home paths are redacted):
    ```sh
-   python3 scripts/lab/usage.py --pitch > src/data/usage.json
+   python3 vendor/lab/usage.py --pitch \
+     --brine ~/projects/kb/projects/scripts/brine \
+     --log ~/Library/Logs/kb-mirror.jsonl \
+     --db ~/.local/share/opencode/opencode.db \
+     > src/data/usage.json
    ```
    The rebuild pitch is baked from its own measured windows, the rebuild log and
    the price ledger:
    ```sh
-   python3 scripts/lab/rebuild-pitch.py > src/data/rebuild.json
+   python3 vendor/lab/rebuild-pitch.py \
+     --rebuild-log ~/Library/Logs/kb-rebuild-le-sites.jsonl \
+     --prices ~/Library/Logs/kb-prices.jsonl \
+     > src/data/rebuild.json
    ```
    That payload is one operation (all twelve `le.*` Pages sites), the first run's
    24.5p, the repeated agent run's 4.0p, and the one-penny scheduler path. The

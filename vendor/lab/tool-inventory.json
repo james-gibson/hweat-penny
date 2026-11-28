@@ -1,0 +1,218 @@
+{
+  "captured": "2026-11-21",
+  "source": "Code Mode tool catalog, this session (partial catalog: 4/22 adhd and 2/19 open-knowledge advertised)",
+  "tools": [
+    {
+      "name": "adhd.adhd_cluster_join",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_cluster_leave",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_dependabot_alerts",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_gh_run",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_hurl_run",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_isotope_instance",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_isotope_peers",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_isotope_status",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_lights_get",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_lights_list",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_path_call",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_path_list",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_path_negotiate",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_path_verify",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_pr",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_proxy",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_rung_challenge",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_rung_respond",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_rung_verify",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_skill_proxy-hop-tear_call",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_skill_route-plan_call",
+      "family": "adhd"
+    },
+    {
+      "name": "adhd.adhd_status",
+      "family": "adhd"
+    },
+    {
+      "name": "open-knowledge.audit",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.checkpoint",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.config",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.delete",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.edit",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.exec",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.history",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.import",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.install",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.links",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.lint",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.move",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.palette",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.preview_url",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.restore_version",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.search",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.share_link",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.skills",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "open-knowledge.write",
+      "family": "open-knowledge"
+    },
+    {
+      "name": "opencode.list_mcp_resources",
+      "family": "opencode"
+    },
+    {
+      "name": "opencode.models",
+      "family": "opencode"
+    },
+    {
+      "name": "opencode.read_mcp_resource",
+      "family": "opencode"
+    },
+    {
+      "name": "opencode.session_move",
+      "family": "opencode"
+    },
+    {
+      "name": "opencode.session_rename",
+      "family": "opencode"
+    },
+    {
+      "name": "qdrant.qdrant-find",
+      "family": "qdrant"
+    },
+    {
+      "name": "qdrant.qdrant-store",
+      "family": "qdrant"
+    },
+    {
+      "name": "qdrant-kb.qdrant-find",
+      "family": "qdrant-kb"
+    },
+    {
+      "name": "qdrant-kb.qdrant-store",
+      "family": "qdrant-kb"
+    },
+    {
+      "name": "qdrant-kb-cocoindex.qdrant-find",
+      "family": "qdrant-kb-cocoindex"
+    },
+    {
+      "name": "qdrant-kb-cocoindex.qdrant-store",
+      "family": "qdrant-kb-cocoindex"
+    },
+    {
+      "name": "code-search.code_search",
+      "family": "code-search"
+    }
+  ]
+}

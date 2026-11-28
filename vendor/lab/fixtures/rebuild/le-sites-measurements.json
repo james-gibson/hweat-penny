@@ -1,0 +1,24 @@
+{
+  "measured_at": "2026-11-21",
+  "first": {
+    "at": "2026-11-21T20:37:49Z",
+    "seconds": 72.4,
+    "cost_usd": 0.017415,
+    "window": {
+      "start": "2026-11-21T20:36:48Z",
+      "end": "2026-11-21T20:39:09Z"
+    },
+    "note": "restart both binaries, write the rebuild script, run the first rebuild"
+  },
+  "repeat": {
+    "at": "2026-11-21T20:39:39Z",
+    "seconds": 81.8,
+    "cost_usd": 0.002852,
+    "window": {
+      "start": "2026-11-21T20:39:39Z",
+      "end": "2026-11-21T20:41:05Z"
+    },
+    "note": "the invoking assistant message plus the next result message"
+  },
+  "goal_pennies": 1
+}

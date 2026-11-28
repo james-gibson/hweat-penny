@@ -5,9 +5,8 @@ import { useVoice } from '../lib/speak'
 const CHEATSHEET = `# 1. build the clean image on the Docker host (jack)
 docker build -t hweat-recalc .
 
-# 2. stage the inputs there: the site source, then the lab's evidence
+# 2. stage the evidence there (the readers are vendored in this repo)
 rsync -a --exclude=node_modules --exclude=dist ./ jack:/tmp/hweat-recalc/site/
-rsync -a ~/projects/kb/scripts/lab/ jack:/tmp/hweat-recalc/kb/scripts/lab/
 rsync -a ~/projects/kb/projects/scripts/brine/ jack:/tmp/hweat-recalc/kb/projects/scripts/brine/
 rsync -a ~/Library/Logs/kb-mirror.jsonl ~/Library/Logs/kb-rebuild-le-sites.jsonl ~/Library/Logs/kb-prices.jsonl jack:/tmp/hweat-recalc/logs/
 sqlite3 ~/.local/share/opencode/opencode.db ".backup '/tmp/opencode-snapshot.db'"
@@ -23,9 +22,17 @@ ssh jack 'docker run --rm \
 
 # 4. copy the four derived files back, then rebuild
 rsync -a jack:/tmp/hweat-recalc/site/src/data/{usage,rebuild,ledger,cost}.json src/data/
-npm run build`
+npm run build
+
+# live vault instead of vendor/lab:
+# rsync -a ~/projects/kb/scripts/lab/ jack:/tmp/hweat-recalc/kb/scripts/lab/
+# add -e LAB_DIR=/lab/kb/scripts/lab to the docker run line`
 
 const NOTES = [
+  {
+    title: 'where the readers live',
+    body: 'The lab readers are not in this repo. vendor/lab/ carries the five the recalc needs, with hashes in vendor/lab/README.md; the source of truth is ~/projects/kb/scripts/lab/. Set LAB_DIR to use the live vault.',
+  },
   {
     title: 'why a container',
     body: 'The host has node_modules, a Homebrew python and a shell history. The recalc must not depend on any of them, so the image is pinned to node 24 + python 3 and the evidence is mounted, never installed.',

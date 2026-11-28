@@ -7,7 +7,8 @@
 #   /lab/opencode  a snapshot of opencode.db
 set -eu
 SITE=/lab/site
-LAB=/lab/kb/scripts/lab
+# Vendored by default; set LAB_DIR to run against a live vault.
+LAB="${LAB_DIR:-/lab/site/vendor/lab}"
 mkdir -p "$SITE/src/data"
 
 # Some lab readers default to Path.home(); point those defaults at the mounts
