@@ -227,6 +227,27 @@ export function Pitch() {
         </Reveal>
       </section>
 
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
+        <Reveal preset="fade-up">
+          <h2 className="text-2xl font-semibold tracking-tight text-cream">{say('The warning that kept coming back')}</h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            {say(
+              'The Node 20 deprecation is the worked example. Several threads saw it in the deploy log and said so; none fixed it, because the warning was an unpickled penny — an observation with no declared unit, no witness and no owner. It was true every time, and every time it changed nothing.',
+            )}
+          </p>
+          <p className="mt-4 max-w-2xl text-muted">
+            {say(
+              'Pickled, it became one rule and one check: the publish workflow uses the current LTS Node and the action majors that run on it, and the guard refuses a build that pins an older major. Seventeen seeds moved from a warning someone mentioned to a green deploy with no annotations in one pass, and the family cannot regress without failing its own build.',
+            )}
+          </p>
+          <p className="mt-4 max-w-2xl text-cream">
+            {say(
+              'The warning was information; the rule is a penny — declared, witnessed by the guard, and paid once. That is what authorizes the agent that never asked to make the upgrade: the rule and the guard are the review, so an update that passes can be made without a per-change permission.',
+            )}
+          </p>
+        </Reveal>
+      </section>
+
       <section className="border-y border-line/70 bg-surface/30" id="receipts">
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-18">
           <Reveal preset="fade-up">
