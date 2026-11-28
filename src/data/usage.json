@@ -1,201 +1,201 @@
 {
-  "measuredAt": "2026-11-21",
+  "measuredAt": "2026-11-28",
   "source": "scripts/lab/usage.py \u2014 opencode.db, brine store, mirror JSONL",
   "unit": "a penny is one rotation; a creation is not a rotation",
   "creation": {
     "spec": 166,
-    "intent": 3,
+    "intent": 4,
     "bulkDay": "2026-10-21",
     "bulkCount": 137,
-    "totalSpendUsd": 82.086492,
-    "messages": 40682,
-    "pricedSpendUsd": 0.408664,
-    "pricedShare": 0.005
+    "totalSpendUsd": 87.004894,
+    "messages": 44055,
+    "pricedSpendUsd": 0.416654,
+    "pricedShare": 0.0048
   },
   "adoption": {
     "exposed": 53,
-    "used": 33,
-    "unused": 20,
-    "adhdUsed": 7,
+    "used": 35,
+    "unused": 18,
+    "adhdUsed": 8,
     "adhdTotal": 22,
     "synapseLast": "2026-10-27",
     "catalog": "4/22 adhd and 2/19 open-knowledge tools advertised in Code Mode"
   },
   "patterns": {
-    "calls": 51262,
+    "calls": 55402,
     "verbs": [
       {
         "verb": "change directory",
-        "calls": 21642,
-        "share": 0.4222,
+        "calls": 23538,
+        "share": 0.4249,
         "example": "cd ~/projects/kb/secure python3 - <<'PY' import re, pathlib for f in sorted(pathlib.Path(\"."
       },
       {
         "verb": "edit a file",
-        "calls": 6737,
-        "share": 0.1314,
+        "calls": 7385,
+        "share": 0.1333,
         "example": "~/.zshrc"
       },
       {
         "verb": "grab a file",
-        "calls": 4044,
-        "share": 0.0789,
+        "calls": 4323,
+        "share": 0.078,
         "example": "~/.zshrc"
       },
       {
         "verb": "run shell command",
-        "calls": 3532,
-        "share": 0.0689,
+        "calls": 3975,
+        "share": 0.0717,
         "example": "command -v brew; echo \"---sops---\"; command -v sops && sops --version; echo \"---age---\"; command -v "
       },
       {
         "verb": "run Code Mode",
-        "calls": 3098,
-        "share": 0.0604,
+        "calls": 3161,
+        "share": 0.0571,
         "example": ""
       },
       {
         "verb": "write a file",
-        "calls": 2457,
-        "share": 0.0479,
+        "calls": 2621,
+        "share": 0.0473,
         "example": "~/projects/kb/secure/.sops.yaml"
       },
       {
         "verb": "search an index",
-        "calls": 2202,
-        "share": 0.043,
+        "calls": 2236,
+        "share": 0.0404,
         "example": "search"
       },
       {
         "verb": "call an MCP tool",
-        "calls": 1264,
-        "share": 0.0247,
+        "calls": 1372,
+        "share": 0.0248,
         "example": "fetch"
       },
       {
         "verb": "github CLI",
-        "calls": 820,
-        "share": 0.016,
+        "calls": 874,
+        "share": 0.0158,
         "example": "gh issue comment 4 -R james-gibson/lezz.go --body-file - <<'EOF' Partial fix: the demo's generated s"
       },
       {
         "verb": "read a document",
         "calls": 777,
-        "share": 0.0152,
+        "share": 0.014,
         "example": "open-knowledge.exec"
+      },
+      {
+        "verb": "list files",
+        "calls": 773,
+        "share": 0.014,
+        "example": "ls -ld /opt/homebrew /opt/homebrew/Cellar /opt/homebrew/bin; echo \"--- whoami ---\"; whoami; echo \"--"
       },
       {
         "verb": "write a document",
         "calls": 684,
-        "share": 0.0133,
+        "share": 0.0123,
         "example": "open-knowledge.write"
-      },
-      {
-        "verb": "list files",
-        "calls": 676,
-        "share": 0.0132,
-        "example": "ls -ld /opt/homebrew /opt/homebrew/Cellar /opt/homebrew/bin; echo \"--- whoami ---\"; whoami; echo \"--"
       },
       {
         "verb": "read source",
         "calls": 542,
-        "share": 0.0106,
+        "share": 0.0098,
         "example": "synapse.synapse_inspect_files"
       },
       {
         "verb": "search code",
-        "calls": 420,
-        "share": 0.0082,
+        "calls": 428,
+        "share": 0.0077,
         "example": "fetch"
       },
       {
         "verb": "search text",
-        "calls": 288,
-        "share": 0.0056,
+        "calls": 381,
+        "share": 0.0069,
         "example": "grep -a -n -i \"session table\\|Server exited\\|Unexpected error\" ~/.local/share/opencode/log/"
       },
       {
         "verb": "run python",
-        "calls": 249,
-        "share": 0.0049,
+        "calls": 356,
+        "share": 0.0064,
         "example": "python3 -m json.tool ~/.config/zed/settings.json"
       },
       {
-        "verb": "ask the user",
-        "calls": 194,
-        "share": 0.0038,
-        "example": ""
-      },
-      {
         "verb": "find files",
-        "calls": 193,
+        "calls": 213,
         "share": 0.0038,
         "example": "find ~ -maxdepth 5 -iname \"opencode*\" -not -path \"*/.local/share/opencode/*\" -not -path \"*/"
       },
       {
-        "verb": "fetch a URL",
-        "calls": 191,
+        "verb": "git",
+        "calls": 207,
         "share": 0.0037,
-        "example": "https://opencode.ai/docs/skills/"
+        "example": "git -C ~/projects/personal/smoke-alarm remote -v 2>/dev/null; echo \"---remote-status:$?\"; g"
+      },
+      {
+        "verb": "fetch URL",
+        "calls": 206,
+        "share": 0.0037,
+        "example": "curl -s --max-time 20 \"https://cdn.openttd.org/opengfx-releases/\" | grep -oE 'href=\"[0-9.]+/\"' | sor"
+      },
+      {
+        "verb": "ask the user",
+        "calls": 202,
+        "share": 0.0036,
+        "example": ""
       },
       {
         "verb": "load a skill",
-        "calls": 189,
-        "share": 0.0037,
+        "calls": 197,
+        "share": 0.0036,
         "example": "open-knowledge-write-skill"
       },
       {
-        "verb": "git",
-        "calls": 184,
-        "share": 0.0036,
-        "example": "git -C ~/projects/personal/smoke-alarm remote -v 2>/dev/null; echo \"---remote-status:$?\"; g"
+        "verb": "fetch a URL",
+        "calls": 196,
+        "share": 0.0035,
+        "example": "https://opencode.ai/docs/skills/"
+      },
+      {
+        "verb": "remember a fact",
+        "calls": 183,
+        "share": 0.0033,
+        "example": "qdrant.qdrant-store"
       },
       {
         "verb": "validate a document",
         "calls": 181,
-        "share": 0.0035,
+        "share": 0.0033,
         "example": "open-knowledge.audit"
       },
       {
-        "verb": "fetch URL",
-        "calls": 179,
-        "share": 0.0035,
-        "example": "curl -s --max-time 20 \"https://cdn.openttd.org/opengfx-releases/\" | grep -oE 'href=\"[0-9.]+/\"' | sor"
-      },
-      {
-        "verb": "remember a fact",
-        "calls": 175,
-        "share": 0.0034,
-        "example": "qdrant.qdrant-store"
-      },
-      {
         "verb": "search the web",
-        "calls": 119,
-        "share": 0.0023,
+        "calls": 121,
+        "share": 0.0022,
         "example": "opencode \"Database is not empty and has no session table\""
       },
       {
         "verb": "inspect state",
-        "calls": 71,
-        "share": 0.0014,
+        "calls": 90,
+        "share": 0.0016,
         "example": "open-knowledge.config"
       },
       {
         "verb": "read database",
-        "calls": 55,
-        "share": 0.0011,
+        "calls": 66,
+        "share": 0.0012,
         "example": "sqlite3 \"$(opencode debug paths db)\" \".tables\" 2>&1; sqlite3 \"$(opencode debug paths db)\" \"select co"
       },
       {
         "verb": "delegate",
-        "calls": 43,
-        "share": 0.0008,
+        "calls": 55,
+        "share": 0.001,
         "example": "Verify skill against codebase"
       },
       {
         "verb": "patch a file",
         "calls": 18,
-        "share": 0.0004,
+        "share": 0.0003,
         "example": ""
       },
       {
@@ -229,6 +229,12 @@
         "example": "npm ci --silent 2>&1 | tail -5"
       },
       {
+        "verb": "discover capability",
+        "calls": 2,
+        "share": 0.0,
+        "example": "opencode.models"
+      },
+      {
         "verb": "inspect plist",
         "calls": 1,
         "share": 0.0,
@@ -239,67 +245,73 @@
         "calls": 1,
         "share": 0.0,
         "example": "make lint"
+      },
+      {
+        "verb": "negotiate trust",
+        "calls": 1,
+        "share": 0.0,
+        "example": "adhd.adhd_path_list"
       }
     ],
     "sequences": [
       {
         "pair": "change directory \u2192 change directory",
-        "count": 15672
+        "count": 17061
       },
       {
         "pair": "edit a file \u2192 edit a file",
-        "count": 3821
+        "count": 4247
       },
       {
         "pair": "edit a file \u2192 change directory",
-        "count": 1835
+        "count": 1971
       },
       {
         "pair": "grab a file \u2192 grab a file",
-        "count": 1691
+        "count": 1775
       },
       {
         "pair": "change directory \u2192 edit a file",
-        "count": 1522
+        "count": 1639
       },
       {
         "pair": "run shell command \u2192 run shell command",
-        "count": 1373
+        "count": 1562
       },
       {
         "pair": "search an index \u2192 search an index",
-        "count": 1121
-      },
-      {
-        "pair": "change directory \u2192 grab a file",
-        "count": 1038
+        "count": 1139
       },
       {
         "pair": "run shell command \u2192 change directory",
-        "count": 1005
+        "count": 1125
+      },
+      {
+        "pair": "change directory \u2192 grab a file",
+        "count": 1098
       },
       {
         "pair": "change directory \u2192 run shell command",
-        "count": 975
+        "count": 1091
       }
     ],
     "modifiers": [
       {
         "name": "nested in execute",
-        "calls": 5910
+        "calls": 6082
       },
       {
         "name": "explicit workdir",
-        "calls": 1245
+        "calls": 1470
       },
       {
         "name": "read-only database",
-        "calls": 175
+        "calls": 242
       }
     ]
   },
   "motives": {
-    "calls": 51262,
+    "calls": 55402,
     "window": {
       "edits": 6,
       "minutes": 5
@@ -308,102 +320,102 @@
       {
         "key": "spot-check",
         "prompt": "does this file have value at line \u2026?",
-        "calls": 8675,
-        "share": 0.1692,
+        "calls": 9420,
+        "share": 0.17,
         "example": "echo \"SHELL=$SHELL\" echo \"-- rc files --\" ls -la ~/.zshrc ~/.zprofile ~/.bash_profile ~/.bashrc 2>/d"
       },
       {
         "key": "sweep",
         "prompt": "did I miss something in this likely file over here?",
-        "calls": 3122,
-        "share": 0.0609,
+        "calls": 3337,
+        "share": 0.0602,
         "example": "ls -ld /opt/homebrew /opt/homebrew/Cellar /opt/homebrew/bin; echo \"--- whoami ---\"; whoami; echo \"--"
       },
       {
         "key": "batch-edit",
         "prompt": "I need to add six things to this file in the next five min",
-        "calls": 2552,
-        "share": 0.0498,
+        "calls": 2830,
+        "share": 0.0511,
         "example": "~/projects/personal/adhd/internal/mcpserver/server.go (burst)"
       },
       {
         "key": "other",
         "prompt": "everything else the ledger cannot name",
-        "calls": 36913,
-        "share": 0.7201,
+        "calls": 39815,
+        "share": 0.7187,
         "example": "command -v brew; echo \"---sops---\"; command -v sops && sops --version; echo \"---age---\"; command -v "
       }
     ],
     "batches": {
-      "bursts": 262,
-      "calls": 2552,
+      "bursts": 287,
+      "calls": 2830,
       "longest": 47,
       "example": "~/projects/kb/scripts/lab/DECLARATION-CHAIN.md \u00d747"
     },
     "byVerb": [
       {
         "verb": "change directory",
-        "spot-check": 6186,
+        "spot-check": 6754,
         "sweep": 0,
         "batch-edit": 0,
-        "other": 15456,
-        "calls": 21642
+        "other": 16784,
+        "calls": 23538
       },
       {
         "verb": "edit a file",
         "spot-check": 0,
         "sweep": 0,
-        "batch-edit": 2459,
-        "other": 4278,
-        "calls": 6737
+        "batch-edit": 2727,
+        "other": 4658,
+        "calls": 7385
       },
       {
         "verb": "grab a file",
-        "spot-check": 1923,
-        "sweep": 1934,
+        "spot-check": 2035,
+        "sweep": 2041,
         "batch-edit": 0,
-        "other": 187,
-        "calls": 4044
+        "other": 247,
+        "calls": 4323
       },
       {
         "verb": "run shell command",
-        "spot-check": 291,
+        "spot-check": 310,
         "sweep": 0,
         "batch-edit": 0,
-        "other": 3241,
-        "calls": 3532
+        "other": 3665,
+        "calls": 3975
       },
       {
         "verb": "run Code Mode",
         "spot-check": 0,
         "sweep": 0,
         "batch-edit": 0,
-        "other": 3098,
-        "calls": 3098
+        "other": 3161,
+        "calls": 3161
       },
       {
         "verb": "write a file",
         "spot-check": 0,
         "sweep": 0,
-        "batch-edit": 93,
-        "other": 2364,
-        "calls": 2457
+        "batch-edit": 103,
+        "other": 2518,
+        "calls": 2621
       },
       {
         "verb": "search an index",
         "spot-check": 0,
         "sweep": 0,
         "batch-edit": 0,
-        "other": 2202,
-        "calls": 2202
+        "other": 2236,
+        "calls": 2236
       },
       {
         "verb": "call an MCP tool",
         "spot-check": 0,
         "sweep": 0,
         "batch-edit": 0,
-        "other": 1264,
-        "calls": 1264
+        "other": 1372,
+        "calls": 1372
       }
     ]
   },
@@ -423,45 +435,45 @@
       },
       {
         "month": "2026-11",
-        "calls": 14127,
-        "errors": 121,
-        "errorRate": 0.00857,
-        "edits": 2919,
-        "editErrors": 51,
-        "editErrorRate": 0.01747,
-        "medianEditCostUsd": 0.000879,
-        "readPrecision": 0.4062,
-        "grepPrecision": 0.1123
+        "calls": 18267,
+        "errors": 149,
+        "errorRate": 0.00816,
+        "edits": 3731,
+        "editErrors": 61,
+        "editErrorRate": 0.01635,
+        "medianEditCostUsd": 0.000893,
+        "readPrecision": 0.4082,
+        "grepPrecision": 0.1282
       }
     ],
     "repairs": {
-      "errors": 207,
-      "repaired": 190,
-      "rate": 0.9179,
+      "errors": 217,
+      "repaired": 200,
+      "rate": 0.9217,
       "examples": [
         {
-          "file": "~/projects/personal/hweat-penny/src/pages/Pitch.tsx",
+          "file": "~/projects/personal/fire-marshall/docs/LAUNCH.md",
           "seconds": 0.0
         },
         {
-          "file": "~/projects/kb/scripts/lab/usage.py",
+          "file": "~/projects/personal/fire-marshall/README.md",
           "seconds": 0.0
         },
         {
-          "file": "~/projects/personal/hweat-penny/src/content/skill.md",
+          "file": "<tmp>",
           "seconds": 0.0
         }
       ]
     },
     "questions": {
-      "calls": 194,
+      "calls": 202,
       "errors": 17,
       "types": {
         "aborted": 4,
         "tool.execution": 12,
         "tool.input-json": 1
       },
-      "quotedCalls": 36,
+      "quotedCalls": 37,
       "quotedErrors": 2,
       "malformedJson": [
         {
@@ -472,23 +484,35 @@
     }
   },
   "proxy": {
-    "wrappers": 9,
+    "wrappers": 59,
     "wrapperTools": {
       "adhd.adhd_project_peer7777_call": 1,
-      "adhd.adhd_proxy": 8
+      "adhd.adhd_proxy": 58
     },
-    "proxiedCalls": 9,
+    "proxiedCalls": 59,
     "methods": {
-      "tools/call": 8,
-      "tools/list": 1
+      "tools/call": 55,
+      "tools/list": 4
     },
     "targets": [
+      {
+        "tool": "adhd.gh.run",
+        "calls": 43
+      },
       {
         "tool": "synapse.synapse_search_codebase",
         "calls": 8
       },
       {
         "tool": "tools/list",
+        "calls": 4
+      },
+      {
+        "tool": "adhd.lights.list",
+        "calls": 3
+      },
+      {
+        "tool": "adhd.status",
         "calls": 1
       }
     ],
@@ -510,14 +534,14 @@
       }
     ],
     "first": "2026-10-19",
-    "last": "2026-11-20"
+    "last": "2026-11-27"
   },
   "learning": {
     "signatures": {
-      "eligible": 35,
-      "dropping": 14,
-      "rising": 21,
-      "medianLateOverEarly": 1.2169,
+      "eligible": 48,
+      "dropping": 22,
+      "rising": 26,
+      "medianLateOverEarly": 1.1628,
       "cheaper": [
         {
           "signature": "read | ~/projects/kb/scripts/smoke-alarm/spin.sh",
@@ -525,31 +549,31 @@
           "calls": 11
         },
         {
+          "signature": "read | ~/projects/personal/local-time/.opencode/skills/42i-prep/SKILL.md",
+          "ratio": 0.0,
+          "calls": 14
+        },
+        {
           "signature": "shell | export | export PATH=\"$HOME/.nvm/versions/node/v24.21.0/bin:$PATH\"; cd ~/projects/personal/local-time && npx ",
           "ratio": 0.208,
           "calls": 24
-        },
-        {
-          "signature": "shell | cd | cd ~/projects/personal/adhd && python3 - <<'PY'\np='internal/mcpserver/server.go'\ns=open(p).read()\ns=",
-          "ratio": 0.397,
-          "calls": 12
         }
       ],
       "dearer": [
         {
           "signature": "execute | ",
-          "ratio": 12.167,
-          "calls": 3098
+          "ratio": 9.709,
+          "calls": 3161
         },
         {
           "signature": "write | <tmp>",
-          "ratio": 15.21,
-          "calls": 360
+          "ratio": 13.967,
+          "calls": 365
         },
         {
           "signature": "webfetch | ",
-          "ratio": 31.505,
-          "calls": 191
+          "ratio": 23.7,
+          "calls": 196
         }
       ]
     },
@@ -557,64 +581,70 @@
       {
         "isotope": "index.status",
         "earlyRotations": 42,
-        "lateRotations": 42,
+        "lateRotations": 43,
         "earlyCostUsd": 0.001611,
-        "lateCostUsd": 0.000197,
-        "ratio": 0.1223,
+        "lateCostUsd": 0.000456,
+        "ratio": 0.2831,
         "pennyUsdEarly": 0.001611,
-        "pennyUsdLate": 0.000197
+        "pennyUsdLate": 0.000456
       },
       {
         "isotope": "search.regex",
-        "earlyRotations": 5,
-        "lateRotations": 6,
-        "earlyCostUsd": 0.002732,
-        "lateCostUsd": 0.006941,
-        "ratio": 2.5406,
-        "pennyUsdEarly": 0.002732,
-        "pennyUsdLate": 0.006941
+        "earlyRotations": 11,
+        "lateRotations": 11,
+        "earlyCostUsd": 0.004448,
+        "lateCostUsd": 0.003788,
+        "ratio": 0.8516,
+        "pennyUsdEarly": 0.004448,
+        "pennyUsdLate": 0.003788
       },
       {
         "isotope": "repos.list",
-        "earlyRotations": 3,
-        "lateRotations": 3,
+        "earlyRotations": 4,
+        "lateRotations": 5,
         "earlyCostUsd": 0.0,
-        "lateCostUsd": 0.0,
+        "lateCostUsd": 0.001751,
         "ratio": null,
         "pennyUsdEarly": null,
-        "pennyUsdLate": null
+        "pennyUsdLate": 0.001751
       }
     ]
   },
   "rotation": {
-    "rotations": 101,
-    "pennyPriceUsd": 0.000711,
-    "pricedSpendUsd": 0.071859,
+    "rotations": 117,
+    "pennyPriceUsd": 0.001039,
+    "pricedSpendUsd": 0.121515,
     "ledger": {
-      "records": 98,
+      "records": 114,
       "first": "r000001",
-      "last": "r000098",
+      "last": "r000114",
       "gaps": [
         "r000002"
       ]
     },
     "isotopes": [
       {
+        "isotope": "search.semantic",
+        "rotations": 1,
+        "pennies": 7.6933,
+        "class": "cost centre"
+      },
+      {
         "isotope": "search.regex",
-        "rotations": 11,
-        "pennies": 2.8729,
+        "rotations": 22,
+        "pennies": 2.4157,
         "class": "cost centre"
       },
       {
         "isotope": "index.status",
-        "rotations": 84,
-        "pennies": 0.8262,
+        "rotations": 85,
+        "pennies": 0.6235,
         "class": "profit centre"
       },
       {
         "isotope": "repos.list",
-        "rotations": 6,
-        "pennies": 0.0,
+        "rotations": 9,
+        "pennies": 0.3513,
         "class": "profit centre"
       }
     ]

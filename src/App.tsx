@@ -18,6 +18,7 @@ import { Isotope } from './pages/Isotope'
 import { Skill } from './pages/Skill'
 import { Guide } from './pages/Guide'
 import { Pitch } from './pages/Pitch'
+import { Docker } from './pages/Docker'
 
 const SOURCE = 'https://github.com/james-gibson/hweat-penny'
 const LEGUME = 'https://james-gibson.github.io/le.gume/'
@@ -105,6 +106,7 @@ function Router() {
   if (path === '/guide') return <Guide />
   if (path === '/skill') return <Skill />
   if (path === '/pitch') return <Pitch />
+  if (path === '/docker') return <Docker />
   if (path.startsWith('/isotopes/')) return <Isotope />
   return <Site />
 }
@@ -614,7 +616,10 @@ $ python3 scripts/lab/penny.py --run-file scripts/lab/fixtures/penny/legume-loop
               <a href="#/pitch" className="underline decoration-line underline-offset-4 hover:text-cream">
                 {say('the pitch')}
               </a>
-              <span className="font-mono">r000006</span>
+              <a href="#/docker" className="underline decoration-line underline-offset-4 hover:text-cream">
+                {say('the docker cheatsheet')}
+              </a>
+              <span className="font-mono">r000114</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
               <span className="tracking-[0.16em] text-copper uppercase">{say('the family')}</span>

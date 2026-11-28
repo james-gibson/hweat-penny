@@ -1,0 +1,49 @@
+{
+  "messages": 44055,
+  "cost_usd": 87.0049,
+  "tokens_in": 125905632,
+  "tokens_out": 17954131,
+  "cost_per_message": 0.001975,
+  "top_sessions": [
+    {
+      "session": "ses_e5760d075ffeKd18GEcP1CK0u6",
+      "cost": 11.3233,
+      "tokens_in": 1140,
+      "tokens_out": 232561,
+      "first_ms": 1793830403327,
+      "last_ms": 1793841701109
+    },
+    {
+      "session": "ses_e5fbc2bfbffevUDGgsjHFLXnF2",
+      "cost": 5.2605,
+      "tokens_in": 1313865,
+      "tokens_out": 43180,
+      "first_ms": 1793690162273,
+      "last_ms": 1793693297373
+    },
+    {
+      "session": "ses_e588e6357ffeZLISrgf2bx3O5r",
+      "cost": 3.3207,
+      "tokens_in": 944782,
+      "tokens_out": 91560,
+      "first_ms": 1793810827949,
+      "last_ms": 1793829354363
+    },
+    {
+      "session": "ses_e5b166b67ffe4jY0hLgECQ7Noi",
+      "cost": 2.779,
+      "tokens_in": 260711,
+      "tokens_out": 41720,
+      "first_ms": 1793768397938,
+      "last_ms": 1793770856929
+    },
+    {
+      "session": "ses_e5be6911fffexOPX0GAHYiz1Ie",
+      "cost": 2.6912,
+      "tokens_in": 176215,
+      "tokens_out": 26929,
+      "first_ms": 1793754526982,
+      "last_ms": 1793761999480
+    }
+  ]
+}

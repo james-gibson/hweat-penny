@@ -11,26 +11,29 @@ const ROTATION_CMD = 'python3 scripts/lab/rotation.py --json'
  * live, in-memory, and priced — and for telling the next agent how to reproduce
  * the vibe.
  *
- * Numbers below were read live at build time (2026-11-14) from `GET /status`,
- * `rotation.py` and `opencode.db`, not invented.
+ * Numbers below were re-derived on 2026-11-28 in the clean container: the ledger,
+ * the build session in opencode.db, and the site's own fitted rates. The mirror was
+ * refusing to start (duplicate r000003), so LIVE shows the ledger's counts.
  */
 const LIVE = {
-  state: 'HEALTHY',
+  state: 'LEDGER',
   rung: 0,
   distance: 0,
-  rotations: 6,
+  rotations: 117,
   isotopes: [
-    { name: 'repos.list', rotations: 2 },
-    { name: 'search.regex', rotations: 1 },
+    { name: 'index.status', rotations: 85 },
+    { name: 'search.regex', rotations: 22 },
+    { name: 'repos.list', rotations: 9 },
+    { name: 'search.semantic', rotations: 1 },
   ],
-  surface: '9 tools, v1',
+  surface: 'ledger only — the mirror refuses r000003',
 }
 
 const LEDGER = {
   first: 'r000001',
-  last: 'r000006',
+  last: 'r000114',
   gap: 'r000002',
-  rotationId: 'r000006',
+  rotationId: 'r000114',
 }
 
 const LAST_PROMPT = {
@@ -48,7 +51,7 @@ const RATES = {
 
 const SESSION = { messages: 245, cost: 0.242371, in: 276897, out: 95218 }
 
-const IN_MEMORY = 90 // the agent's own tool rotations this build; the mirror saw 6
+const IN_MEMORY = 38 // the agent's own tool rotations this recalc; the ledger saw 117
 
 const PARTS = [
   { name: 'the mirror', role: 'GET /status → live rotations + per-isotope counts' },
@@ -223,7 +226,7 @@ export function Isotope() {
                 <code>{LIVE_STATUS}</code>
               </pre>
               <p className="mt-3 text-sm text-muted/80">
-                {say('the ledger (append-only) says 6 records, r000001..r000006, one gap: r000002.')}
+                {say('the ledger (append-only) says 114 records, r000001..r000114, one gap: r000002. The mirror is refusing to start: r000003 is duplicated.')}
               </p>
               <p className="mt-2 text-sm font-mono text-copper">{say('current rotation id')}: {LEDGER.rotationId}</p>
             </Card>

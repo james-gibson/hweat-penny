@@ -1,0 +1,50 @@
+{
+  "rotations": 117,
+  "messages": 44055,
+  "spend_usd": 87.004894,
+  "priced_spend_usd": 0.121515,
+  "penny_price_usd": 0.001039,
+  "bucket_s": 60,
+  "isotopes": [
+    {
+      "isotope": "search.semantic",
+      "rotations": 1,
+      "cost_usd": 0.00799,
+      "cost_per_rotation": 0.00799,
+      "price_in_pennies": 7.6933,
+      "class": "cost centre"
+    },
+    {
+      "isotope": "search.regex",
+      "rotations": 22,
+      "cost_usd": 0.055196,
+      "cost_per_rotation": 0.002509,
+      "price_in_pennies": 2.4157,
+      "class": "cost centre"
+    },
+    {
+      "isotope": "index.status",
+      "rotations": 85,
+      "cost_usd": 0.055044,
+      "cost_per_rotation": 0.000648,
+      "price_in_pennies": 0.6235,
+      "class": "profit centre"
+    },
+    {
+      "isotope": "repos.list",
+      "rotations": 9,
+      "cost_usd": 0.003284,
+      "cost_per_rotation": 0.000365,
+      "price_in_pennies": 0.3513,
+      "class": "profit centre"
+    }
+  ],
+  "ledger": {
+    "records": 114,
+    "first": "r000001",
+    "last": "r000114",
+    "gaps": [
+      "r000002"
+    ]
+  }
+}
