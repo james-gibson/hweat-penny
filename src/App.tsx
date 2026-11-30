@@ -25,6 +25,7 @@ const LEGUME = 'https://james-gibson.github.io/le.gume/'
 
 /** The le.* family this seed shares its vocabulary with. */
 const FAMILY = [
+  { name: 'le.cogs', href: 'https://james-gibson.github.io/le.cogs/' },
   { name: 'le.critic', href: 'https://james-gibson.github.io/le.critic/' },
   { name: 'le.plot', href: 'https://james-gibson.github.io/le.plot/' },
   { name: 'le.gume-shell', href: 'https://james-gibson.github.io/le.gume-shell/' },
