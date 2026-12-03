@@ -13,7 +13,7 @@ import { WheatPenny } from './components/WheatPenny'
 import updateCost from './data/update-cost.json'
 import installCost from './data/install-cost.json'
 import usage from './data/usage.json'
-import resume from './data/resume.json'
+import detour from './data/detour.json'
 import { VoiceProvider, useVoice } from './lib/speak'
 import { Isotope } from './pages/Isotope'
 import { Skill } from './pages/Skill'
@@ -77,7 +77,7 @@ const TOOLS = [
   { code: 'qdrant', name: 'Qdrant', desc: 'Indexes le.gume content (repo: legume). An offline reader of the repo, not a runtime dependency.' },
   { code: 'adhd', name: 'ADHD', desc: 'A lab service (dev.kb.adhd.plist) that keeps the rest of the lab honest about itself.' },
   { code: 'db', name: 'opencode.db', desc: 'The spend ledger, SQLite, read-only. Every message carries cost and tokens in its JSON.' },
-  { code: 'bench', name: 'skillz-session-bench', desc: `Replayed and resumed the same blocked turn. Replay: ${resume.paths.replay.fresh.toLocaleString()} fresh tokens; resume: ${resume.paths.resume.fresh.toLocaleString()}.` },
+  { code: 'bench', name: 'skillz-session-bench', desc: `Counted the detour: ${detour.detour.toolCalls} tool calls and ${detour.detour.fresh.toLocaleString()} fresh tokens against the one call that would have skipped it.` },
   { code: 'seed', name: 'le.gume seed', desc: 'The stack this page copied: React + Vite + Tailwind v4 + fancy-ui, shipped to Pages.' },
 ]
 
@@ -507,42 +507,42 @@ function Site() {
           </p>
         </div>
 
-        <div className="mt-14 border-t border-line pt-8" id="resume">
+        <div className="mt-14 border-t border-line pt-8" id="detour">
           <Reveal preset="fade-up">
-            <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the resume bill')}</p>
+            <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the detour bill')}</p>
             <h3 className="mt-3 text-2xl font-semibold tracking-tight text-cream">
-              {say('What one refusal costs')}
+              {say('What one missing tool call costs')}
             </h3>
             <p className="mt-2 max-w-2xl text-muted">
               {say(
-                'A provider can refuse a turn. It cannot refuse the session. Replay copies the transcript into a new session and pays for every token again; resume sends one more message to the session that already holds it. The prefix is a cache read, not a claim.',
+                'The session id was one call away. Without it, the refusal, the retries, the repair and the tooling that followed became the alternative. The bill is not the resume; it is the detour.',
               )}
             </p>
           </Reveal>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <Card>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('replay')}</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('one call')}</p>
               <p className="mt-2 font-mono text-3xl font-semibold text-cream">
-                <NumberTicker value={resume.paths.replay.fresh} />
+                <NumberTicker value={detour.toolCall.fresh} />
               </p>
-              <p className="mt-1 text-sm text-muted">{say('fresh tokens into a new session')}</p>
+              <p className="mt-1 text-sm text-muted">{say('fresh tokens for skillz-session')}</p>
             </Card>
             <Card>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('resume')}</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('the detour')}</p>
               <p className="mt-2 font-mono text-3xl font-semibold text-cream">
-                <NumberTicker value={resume.paths.resume.fresh} />
-              </p>
-              <p className="mt-1 text-sm text-muted">{say('fresh tokens into the same session')}</p>
-            </Card>
-            <Card>
-              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('fewer fresh tokens')}</p>
-              <p className="mt-2 font-mono text-3xl font-semibold text-copper">
-                <NumberTicker value={Math.round(resume.fresh_ratio)} />×
+                <NumberTicker value={detour.detour.fresh} />
               </p>
               <p className="mt-1 text-sm text-muted">
-                {say(`${(resume.reused_share * 100).toFixed(2)}% of the resume prompt is reused`)}
+                {say(`${detour.detour.messages} messages, ${detour.detour.toolCalls} tool calls`)}
               </p>
+            </Card>
+            <Card>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted/70">{say('times the fresh tokens')}</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-copper">
+                <NumberTicker value={Math.round(detour.freshRatio)} />×
+              </p>
+              <p className="mt-1 text-sm text-muted">{say('one call would have skipped it')}</p>
             </Card>
           </div>
 
@@ -550,19 +550,23 @@ function Site() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-muted/70">
-                  <th className="pb-2 font-medium">{say('path')}</th>
+                  <th className="pb-2 font-medium">{say('segment')}</th>
+                  <th className="pb-2 text-right font-medium">{say('msgs')}</th>
+                  <th className="pb-2 text-right font-medium">{say('calls')}</th>
                   <th className="pb-2 text-right font-medium">{say('fresh')}</th>
                   <th className="pb-2 text-right font-medium">{say('reused')}</th>
-                  <th className="pb-2 text-right font-medium">{say('total')}</th>
+                  <th className="pb-2 text-right font-medium">{say('cost')}</th>
                 </tr>
               </thead>
               <tbody className="font-mono text-cream">
-                {(['replay', 'resume'] as const).map((name) => (
-                  <tr key={name} className="border-t border-line">
-                    <td className="py-2">{name}</td>
-                    <td className="py-2 text-right">{resume.paths[name].fresh.toLocaleString()}</td>
-                    <td className="py-2 text-right">{resume.paths[name].reused.toLocaleString()}</td>
-                    <td className="py-2 text-right">{resume.paths[name].total.toLocaleString()}</td>
+                {detour.detour.segments.map((row) => (
+                  <tr key={row.name} className="border-t border-line">
+                    <td className="py-2">{row.name} <span className="text-muted">({row.seq})</span></td>
+                    <td className="py-2 text-right">{row.messages}</td>
+                    <td className="py-2 text-right">{row.toolCalls}</td>
+                    <td className="py-2 text-right">{row.fresh.toLocaleString()}</td>
+                    <td className="py-2 text-right">{row.reused.toLocaleString()}</td>
+                    <td className="py-2 text-right">${row.costUsd.toFixed(4)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -571,7 +575,7 @@ function Site() {
 
           <p className="mt-4 max-w-3xl text-sm text-muted/80">
             {say(
-              `Measured ${resume.measuredAt} at seq ${resume.failure.seq} in ${resume.session} (${resume.failure.type}). ${resume.method} The record is at /resume.json.`,
+              `Measured ${detour.measuredAt} in ${detour.session}, seq ${detour.firstRefusal}–${detour.lastSeq}. ${detour.method} The record is at /detour.json.`,
             )}
           </p>
         </div>

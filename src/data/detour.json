@@ -1,0 +1,52 @@
+{
+  "measuredAt": "2026-12-03",
+  "unit": "fresh tokens are input, output, reasoning and cache write; reused tokens are a cache read of the prefix",
+  "session": "ses_dc6392099ffe6GH4b2Inj4FnzM",
+  "firstRefusal": 2811,
+  "lastSeq": 4739,
+  "toolCall": {
+    "label": "skillz-session",
+    "seq": 3722,
+    "calls": 1,
+    "fresh": 669,
+    "reused": 96640
+  },
+  "detour": {
+    "messages": 132,
+    "toolCalls": 180,
+    "fresh": 1072953,
+    "reused": 15321104,
+    "costUsd": 0.2731,
+    "segments": [
+      {
+        "name": "the refusal",
+        "seq": "2811",
+        "messages": 1,
+        "toolCalls": 1,
+        "fresh": 4457,
+        "reused": 628831,
+        "costUsd": 0.039
+      },
+      {
+        "name": "asking for the id",
+        "seq": "3070–3103",
+        "messages": 4,
+        "toolCalls": 2,
+        "fresh": 2936,
+        "reused": 2661041,
+        "costUsd": 0.1361
+      },
+      {
+        "name": "building the tool",
+        "seq": "3326–4739",
+        "messages": 127,
+        "toolCalls": 177,
+        "fresh": 1065560,
+        "reused": 12031232,
+        "costUsd": 0.098
+      }
+    ]
+  },
+  "freshRatio": 1603.8,
+  "method": "Snapshot at seq 4739. The detour is the first refusal, the exchange where the id was asked for, and the work that followed; the resumed le.critic task between them is excluded. The one-call reference is the recorded skillz-session smoke at seq 3722: id, show, json, list and resume, one tool call. Counts come from opencode.db, read-only."
+}

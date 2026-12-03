@@ -35,12 +35,12 @@ if (!existsSync(installCost)) {
 }
 copyFileSync(installCost, join('dist', 'install-cost.json'))
 
-// The resume bill: the same blocked turn counted down both paths.
-const resume = join('src', 'data', 'resume.json')
-if (!existsSync(resume)) {
-  console.error('postbuild: src/data/resume.json is missing')
+// The detour bill: one tool call against everything that followed without it.
+const detour = join('src', 'data', 'detour.json')
+if (!existsSync(detour)) {
+  console.error('postbuild: src/data/detour.json is missing')
   process.exit(1)
 }
-copyFileSync(resume, join('dist', 'resume.json'))
+copyFileSync(detour, join('dist', 'detour.json'))
 
-console.log('postbuild: wrote dist/.nojekyll, dist/skill.md, dist/update-cost.json, dist/install-cost.json and dist/resume.json')
+console.log('postbuild: wrote dist/.nojekyll, dist/skill.md, dist/update-cost.json, dist/install-cost.json and dist/detour.json')
