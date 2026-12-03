@@ -48,6 +48,13 @@
     ]
   },
   "freshRatio": 1603.8,
+  "process": {
+    "tool_calls": 1,
+    "model_calls": 0,
+    "seconds": 0.016,
+    "bytes": 1304,
+    "verifier": "bin/skillz-detour"
+  },
   "42i": {
     "lattice": "docs/ocd/lattice.json @ isotope 52b4b2ff7d39",
     "verifier": "bin/ocd-rework (detour window) + the lattice arithmetic",

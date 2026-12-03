@@ -617,7 +617,7 @@ function Site() {
 
           <p className="mt-4 max-w-3xl text-sm text-muted/80">
             {say(
-              `Measured ${detour.measuredAt} in ${detour.session}, seq ${detour.firstRefusal}–${detour.lastSeq}. ${detour.method} The record is at /detour.json.`,
+              `Measured ${detour.measuredAt} in ${detour.session}, seq ${detour.firstRefusal}–${detour.lastSeq}. ${detour.method} The record is at /detour.json; bin/skillz-detour re-runs it in ${detour.process.tool_calls} tool call and ${detour.process.model_calls} model calls, about ${detour.process.seconds} s.`,
             )}
           </p>
         </div>
