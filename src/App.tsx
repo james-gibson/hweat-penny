@@ -573,6 +573,48 @@ function Site() {
             </table>
           </div>
 
+          <div className="mt-10 border-t border-line pt-8">
+            <p className="text-xs tracking-[0.16em] text-copper uppercase">{say('the 42i reading')}</p>
+            <p className="mt-2 max-w-2xl text-muted">
+              {say(
+                'The same detour in the lab\u2019s own unit. Distance is measured, not asserted: six rework events in the window, each priced at its atom\u2019s family. The grant is the session-id capability, priced once as harness blindness. Distance and exposure add to burden; the rung is the first lattice ceiling the burden fits under.',
+              )}
+            </p>
+
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-muted/70">
+                    <th className="pb-2 font-medium">{say('subject')}</th>
+                    <th className="pb-2 text-right font-medium">{say('distance')}</th>
+                    <th className="pb-2 text-right font-medium">{say('exposure')}</th>
+                    <th className="pb-2 text-right font-medium">{say('burden')}</th>
+                    <th className="pb-2 text-right font-medium">{say('position')}</th>
+                    <th className="pb-2 text-right font-medium">{say('rung')}</th>
+                  </tr>
+                </thead>
+                <tbody className="font-mono text-cream">
+                  {detour['42i'].records.map((row) => (
+                    <tr key={row.subject} className="border-t border-line">
+                      <td className="py-2">{row.subject}</td>
+                      <td className="py-2 text-right">{row.distance}</td>
+                      <td className="py-2 text-right">{row.exposure}</td>
+                      <td className="py-2 text-right">{row.burden}</td>
+                      <td className="py-2 text-right">{row.position}</td>
+                      <td className="py-2 text-right">{row.rung}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-3 max-w-3xl text-sm text-muted/80">
+              {say(
+                'At tier 4 the detour is demoted; at tier 5 it is critical. The grant is critical at tier 1 and ok at tier 2. It costs 16 against the 168 it closes — about a tenth. The three provider refusals are the trigger, not tool-call failures, so they are not in the distance.',
+              )}
+            </p>
+          </div>
+
           <p className="mt-4 max-w-3xl text-sm text-muted/80">
             {say(
               `Measured ${detour.measuredAt} in ${detour.session}, seq ${detour.firstRefusal}–${detour.lastSeq}. ${detour.method} The record is at /detour.json.`,

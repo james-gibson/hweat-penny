@@ -48,5 +48,44 @@
     ]
   },
   "freshRatio": 1603.8,
+  "42i": {
+    "lattice": "docs/ocd/lattice.json @ isotope 52b4b2ff7d39",
+    "verifier": "bin/ocd-rework (detour window) + the lattice arithmetic",
+    "inputs": {
+      "failures": [
+        { "family": "state-bleed-detection", "atom": "create-file", "count": 6, "weight": 28, "distance": 168 }
+      ],
+      "grants": [
+        { "family": "harness-blindness", "atom": "opencode-session", "count": 1, "weight": 16, "exposure": 16 }
+      ]
+    },
+    "records": [
+      {
+        "subject": "the detour, seq 2811–4739",
+        "distance": 168,
+        "exposure": 0,
+        "burden": 168,
+        "position": "42+168i",
+        "magnitude": 173.17,
+        "phase_deg": 75.96,
+        "rung": 5,
+        "boundary": { "tier": 4, "threshold": 140, "verdict": "demoted" },
+        "boundary_alt": { "tier": 5, "threshold": 180, "verdict": "critical" }
+      },
+      {
+        "subject": "opencode-session @ seal",
+        "distance": 0,
+        "exposure": 16,
+        "burden": 16,
+        "position": "42+16i",
+        "magnitude": 44.94,
+        "phase_deg": 20.85,
+        "rung": 1,
+        "boundary": { "tier": 1, "threshold": 20, "verdict": "critical" },
+        "boundary_alt": { "tier": 2, "threshold": 60, "verdict": "ok" }
+      }
+    ],
+    "note": "Six rework events in the detour window, each create-file at state-bleed-detection. The three provider refusals are the trigger, not tool-call failures, so they are not in distance. The grant is priced once as harness-blindness. The two records have different subjects; the cycle is the movement between them, not one position over time."
+  },
   "method": "Snapshot at seq 4739. The detour is the first refusal, the exchange where the id was asked for, and the work that followed; the resumed le.critic task between them is excluded. The one-call reference is the recorded skillz-session smoke at seq 3722: id, show, json, list and resume, one tool call. Counts come from opencode.db, read-only."
 }
