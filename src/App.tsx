@@ -594,9 +594,13 @@ function Site() {
                   </tr>
                 </thead>
                 <tbody className="font-mono text-cream">
-                  {detour['42i'].records.map((row) => (
-                    <tr key={row.subject} className="border-t border-line">
-                      <td className="py-2">{row.subject}</td>
+                  {([
+                    ['incident', detour['42i'].incident],
+                    ['grant', detour['42i'].grant],
+                    ['combined', detour['42i'].combined],
+                  ] as const).map(([name, row]) => (
+                    <tr key={name} className="border-t border-line">
+                      <td className="py-2">{name}</td>
                       <td className="py-2 text-right">{row.distance}</td>
                       <td className="py-2 text-right">{row.exposure}</td>
                       <td className="py-2 text-right">{row.burden}</td>
@@ -610,7 +614,7 @@ function Site() {
 
             <p className="mt-3 max-w-3xl text-sm text-muted/80">
               {say(
-                'At tier 4 the detour is demoted; at tier 5 it is critical. The grant is critical at tier 1 and ok at tier 2. It costs 16 against the 168 it closes — about a tenth. The three provider refusals are the trigger, not tool-call failures, so they are not in the distance.',
+                'At tier 4 the incident is demoted; at tier 5 it is critical. The grant is critical at tier 1 and ok at tier 2. Together they are burden 184 and demoted at tier 5. The grant costs 16 against the 168 it closes — about a tenth. The three provider refusals are the trigger, not tool-call failures, so they are not in the distance.',
               )}
             </p>
           </div>
